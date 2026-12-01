@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rana Jarwa · Portfolio</title>
+<meta name="description" content="Rana Jarwa — Développeuse Full-Stack & AI Engineer à Genève. Agents IA, Python/Django, automatisation n8n, souveraineté des données.">
+<meta property="og:title" content="Rana Jarwa · Full-Stack & AI Engineer">
+<meta property="og:description" content="Agents IA, Python/Django, automatisation et souveraineté des données — Genève.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, précis, confiant — une ingénieure qui livre des systèmes utiles
+   IDEA: une fiche technique / dossier de projets — chaque projet comme une étude de cas
+   PICTURE: la vraie interface de Mizan, posée sur un grand champ bleu clair
+   COLOUR and TYPE: blanc + bleu de confiance #2563eb, champ bleu clair #dbe7ff, nuit bleu marine ; Space Grotesk 700 + Inter
+   LAYOUT: hero coupé en deux (texte / champ bleu avec capture), puis bandes pleine largeur */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0f1c);--ink:light-dark(#0b1220,#eef3fb);--mute:light-dark(#4f5b70,#a2adc2);
+--line:light-dark(#e2e8f2,#1f2a42);--card:light-dark(#f5f8fe,#111a2e);--mint:#dbe7ff;--mintInk:light-dark(#0b0d0c,#9cc0ff);
+--field:light-dark(#dbe7ff,#0f1d3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.015em}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:#2563eb;color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.links a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:8px 14px;font:600 14px Inter;cursor:pointer;min-height:40px}
+.lang:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:calc(100vh - 66px);max-height:860px}
+.hero .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);font-weight:500}
+.tag b{width:9px;height:9px;border-radius:50%;background:#2563eb;box-shadow:0 0 0 4px color-mix(in srgb,#2563eb 25%,transparent)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-size:16px}
+.btn.solid{background:#2563eb;color:#fff;border-color:#2563eb}.btn.solid:hover{background:#1d4ed8}
+.btn.ghost{background:none;color:var(--ink)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+.facts div{font-size:14px;color:var(--mute)}.facts strong{display:block;font:700 24px "Space Grotesk";color:var(--ink)}
+.field{background:var(--field);position:relative;overflow:hidden;display:grid;place-items:center;padding:clamp(28px,4vw,56px)}
+.shot{width:100%;max-width:680px;border-radius:14px;background:#fff;box-shadow:0 30px 60px -20px rgba(15,35,90,.45),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;transform:rotate(-1.5deg)}
+.shot .bar{height:32px;background:#eef1ef;display:flex;align-items:center;gap:6px;padding:0 12px}
+.shot .bar span{width:10px;height:10px;border-radius:50%;background:#cfd6d2}
+.shot .bar em{margin-left:12px;font:500 12px Inter;color:#6b736f;font-style:normal}
+.shot img{display:block;width:100%;height:auto}
+.phone{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(16px,4vw,44px);width:clamp(90px,10vw,128px);border-radius:18px;border:5px solid #0b0d0c;overflow:hidden;box-shadow:0 20px 40px -10px rgba(0,0,0,.45);transform:rotate(3deg)}
+.phone img{display:block;width:100%;height:auto}
+.cap{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(14px,3vw,30px);font-size:13px;color:light-dark(#1e3a8a,#9cc0ff);font-weight:500}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about p+p{margin-top:16px}
+.about .body{font-size:17px;color:var(--mute)}.about .body strong{color:var(--ink)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.pillars div{border-top:2px solid #2563eb;padding-top:14px}
+.pillars h3{font-size:18px;margin-bottom:6px}.pillars p{font-size:15px;color:var(--mute)}
+/* projects */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.head p{color:var(--mute);max-width:36em}
+.feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,40px);align-items:center}
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px}
+.gallery img{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:12px;border:1px solid var(--line);display:block}
+.gnav{display:flex;gap:8px;margin-top:12px;align-items:center}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.gnav small{color:var(--mute);margin-left:6px}
+.kicker{font-size:14px;font-weight:600;color:light-dark(#1d4ed8,#9cc0ff);margin-bottom:10px}
+.case{display:grid;gap:14px;margin:20px 0}
+.case div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;font-size:15px}
+.case b{font-weight:600}.case span{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:5px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.plinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-weight:600;font-size:15px}
+.plinks a{text-decoration-thickness:2px;text-underline-offset:4px}
+.plinks .muted{color:var(--mute);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;background:var(--bg);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--ink)}
+.card .k{font-size:13px;color:var(--mute);font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.card p{color:var(--mute);font-size:15px;flex:1}
+.card .chips span{background:var(--card)}
+.status{font-size:12px;padding:3px 9px;border-radius:99px;background:#dbe7ff;color:#1e40af;white-space:nowrap}
+.status.wip{background:light-dark(#fff1c7,#3a3215);color:light-dark(#6b5200,#ffe08a)}
+/* skills */
+.skills{background:var(--field)}
+.skills,.skills h2{color:light-dark(#0b1220,#eef3fb)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid light-dark(rgba(0,0,0,.15),rgba(255,255,255,.12));margin-top:36px}
+.sk div{padding:24px 24px 24px 0;border-bottom:1px solid light-dark(rgba(0,0,0,.15),rgba(255,255,255,.12))}
+.sk h3{font-size:17px;margin-bottom:10px}
+.sk p{font-size:15px;line-height:1.75}
+.sk em{font-style:normal;opacity:.65}
+/* timeline */
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px}
+.tl h3{font-size:16px;color:var(--mute);font-weight:500;margin-bottom:16px;font-family:Inter}
+.item{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.item time{font-size:14px;color:var(--mute);white-space:nowrap}
+.item b{display:block;font-weight:600}.item span{font-size:15px;color:var(--mute)}
+.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.langs span{padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px}
+/* contact */
+.contact{background:#0b1636;color:#eef3fb}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.contact p{color:#a9b6d3;margin-top:16px;font-size:17px}
+.clist{display:grid;gap:10px}
+.clist a,.clist button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:14px;background:#13214a;border:1px solid #22336a;color:#eef3fb;text-decoration:none;font:500 16px Inter;cursor:pointer;min-height:56px;text-align:left}
+.clist a:hover,.clist button:hover{border-color:#60a5fa}
+.clist small{color:#a9b6d3;overflow-wrap:anywhere}
+footer{background:#0b1636;color:#8291b3;font-size:14px;padding:24px max(5vw,16px);border-top:1px solid #1b2a5a}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card{transition:none}html{scroll-behavior:auto}}
+@media(max-width:980px){.hero{grid-template-columns:1fr;max-height:none;min-height:0}.field{min-height:420px}.feature,.about,.tl,.contact .wrap{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.links{display:none}.grid,.sk,.pillars{grid-template-columns:1fr}.field{min-height:300px;padding:22px}.phone{display:none}.cap{display:none}.case div,.item{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>RJ</i>Rana Jarwa</a>
+  <div class="links">
+    <a href="#about" data-en="About">À propos</a>
+    <a href="#projects" data-en="Projects">Projets</a>
+    <a href="#skills" data-en="Skills">Compétences</a>
+    <a href="#path" data-en="Experience">Parcours</a>
+    <a href="#contact" data-en="Contact">Contact</a>
+  </div>
+  <button class="lang" id="lang" aria-label="Switch language">EN</button>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="txt">
+    <span class="tag"><b></b><span data-en="Geneva · available now">Genève · disponible immédiatement</span></span>
+    <h1>Rana Jarwa</h1>
+    <p class="lead" data-en-html="<strong>Full-Stack Developer &amp; AI Engineer.</strong> I design AI agents and build Python/Django applications that turn manual business processes into reliable, auditable systems — with the data staying under control."><strong>Développeuse Full-Stack &amp; AI Engineer.</strong> Je conçois des agents IA et développe des applications Python/Django qui transforment des processus métier manuels en systèmes fiables et traçables — en gardant la maîtrise des données.</p>
+    <div class="cta">
+      <a class="btn solid" href="#projects" data-en="See my projects">Voir mes projets</a>
+      <a class="btn ghost" href="#contact" data-en="Contact me">Me contacter</a>
+    </div>
+    <div class="facts">
+      <div><strong>2019</strong><span data-en="building apps since">développe depuis</span></div>
+      <div><strong>2 Bachelors</strong><span data-en="Business IT · Economics">Info. de gestion · Économie</span></div>
+      <div><strong>FR · AR · EN</strong><span data-en="working languages">langues de travail</span></div>
+    </div>
+  </div>
+  <div class="field">
+    <figure class="shot" style="margin:0">
+      <div class="bar"><span></span><span></span><span></span><em>Mizan · tableau de bord</em></div>
+      <img src="img/mizan-dashboard.webp" alt="Tableau de bord de Mizan : commandes, achats à valider, alertes et prévision de chiffre d'affaires" width="1200" height="900">
+    </figure>
+    <div class="phone"><img src="img/mizan-mobile.webp" alt="Mizan sur mobile" width="390" height="844"></div>
+    <span class="cap" data-en="Mizan — my multi-agent platform for production kitchens">Mizan — ma plateforme multi-agents pour cuisines de production</span>
+  </div>
+</header>
+
+<section class="band" id="about"><div class="wrap about reveal">
+  <h2 data-en="Code that serves the business">Du code au service du métier</h2>
+  <div>
+    <div class="body">
+      <p data-en-html="Before writing code, I spent years in <strong>management assistance, accounting and teaching</strong>. That background shapes how I build: I start from the real process — orders, purchases, invoices, compliance — and design software people can actually trust.">Avant d'écrire du code, j'ai passé plusieurs années comme <strong>assistante de direction, en comptabilité et dans l'enseignement</strong>. Ce parcours guide ma façon de construire : je pars du processus réel — commandes, achats, factures, conformité — pour concevoir des logiciels auxquels on peut vraiment faire confiance.</p>
+      <p data-en-html="Today I work as a <strong>Full-Stack &amp; AI Engineer at GBNews</strong> (Laravel, Angular, n8n, AI agents) and build my own products on <strong>Django, Vue and local LLMs</strong>.">Aujourd'hui, je suis <strong>Full-Stack &amp; AI Engineer chez GBNews</strong> (Laravel, Angular, n8n, agents IA) et je construis mes propres produits avec <strong>Django, Vue et des LLM locaux</strong>.</p>
+    </div>
+    <div class="pillars">
+      <div><h3 data-en="Useful AI agents">Agents IA utiles</h3><p data-en="Numbers come from tested code; the LLM only writes. Humans stay in the loop.">Les chiffres viennent du code testé, le LLM rédige. L'humain valide.</p></div>
+      <div><h3 data-en="Data sovereignty">Souveraineté des données</h3><p data-en="Local models (Ollama), pseudonymisation, Swiss hosting.">Modèles locaux (Ollama), pseudonymisation, hébergement suisse.</p></div>
+      <div><h3 data-en="Business sense">Sens du métier</h3><p data-en="Accounting, purchasing and admin processes, BPMN 2.0.">Processus comptables, achats et administratifs, BPMN 2.0.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="wrap">
+  <div class="head reveal">
+    <h2 data-en="Selected projects">Projets choisis</h2>
+    <p data-en="Each project starts from a concrete problem. Here is what it solves, how, and with what.">Chaque projet part d'un problème concret. Voici ce qu'il résout, comment, et avec quoi.</p>
+  </div>
+
+  <article class="feature reveal">
+    <div>
+      <div class="gallery" id="gal">
+        <img src="img/mizan-dashboard.webp" alt="Mizan : tableau de bord" loading="lazy">
+        <img src="img/mizan-production.webp" alt="Mizan : plan de production et prévisions" loading="lazy">
+        <img src="img/mizan-agents.webp" alt="Mizan : journal des agents IA" loading="lazy">
+      </div>
+      <div class="gnav"><button id="prev" aria-label="Image précédente">←</button><button id="next" aria-label="Image suivante">→</button><small id="gcount">1 / 3</small></div>
+    </div>
+    <div>
+      <div class="kicker" data-en="Featured project · AI multi-agent platform">Projet phare · plateforme multi-agents IA</div>
+      <h3 style="font-size:30px">Mizan · ميزان</h3>
+      <div class="case">
+        <div><b data-en="Problem">Problème</b><span data-en="A production kitchen must decide how much to cook and what to buy before all orders arrive — usually on a spreadsheet and gut feeling.">Une cuisine de production doit décider combien produire et quoi acheter avant d'avoir toutes les commandes — le plus souvent sur un tableur et à l'intuition.</span></div>
+        <div><b data-en="Solution">Solution</b><span data-en="B2B orders, 14-day demand forecast (gradient boosting with P10/P90 range), production plan, FEFO stock, purchase proposals, lot traceability and allergens.">Commandes B2B, prévision de la demande à 14 jours (gradient boosting, fourchette P10/P90), plan de production, stock FEFO, propositions d'achat, traçabilité des lots et allergènes.</span></div>
+        <div><b data-en="AI agents">Agents IA</b><span data-en="Forecaster → Buyer → Controller → Analyst → Writer. A numeric guard rejects any report whose figures don't match the calculations; every purchase needs human approval.">Prévisionniste → Acheteur → Contrôleur → Analyste → Rédacteur. Un garde-fou rejette tout rapport dont les chiffres ne correspondent pas aux calculs ; chaque achat est validé par un humain.</span></div>
+        <div><b data-en="Privacy">Données</b><span data-en="Runs fully local with Ollama; client names pseudonymised before any external call.">Fonctionne entièrement en local avec Ollama ; noms des clients pseudonymisés avant tout appel externe.</span></div>
+      </div>
+      <div class="chips"><span>Python 3.13</span><span>Django 5.2 + DRF</span><span>Vue 3 + Tailwind</span><span>PostgreSQL</span><span>Celery + Redis</span><span>scikit-learn</span><span>Ollama · Claude · Gemini</span><span>Docker</span><span>CI GitHub Actions</span></div>
+      <div class="plinks"><a href="#contact" data-en="Live demo on request →">Démo sur demande →</a><span class="muted" data-en="Demo data entirely fictional">Données de démo entièrement fictives</span></div>
+    </div>
+  </article>
+
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band skills" id="skills"><div class="wrap reveal">
+  <h2 data-en="Skills">Compétences</h2>
+  <div class="sk">
+    <div><h3 data-en="AI &amp; agents">IA &amp; agents</h3><p>Agents IA multi-étapes · LLM (Ollama, Claude, Gemini) · prompts structurés JSON · garde-fous · scikit-learn <em data-en="· learning LangChain">· LangChain en cours</em></p></div>
+    <div><h3 data-en="Back-end">Back-end</h3><p>Python · Django + DRF · PHP / Laravel · Java · API REST · JWT</p></div>
+    <div><h3 data-en="Front-end">Front-end</h3><p>Vue 3 + Pinia · Angular · TypeScript · JavaScript · HTML / CSS · Tailwind · Bootstrap</p></div>
+    <div><h3 data-en="Data">Données</h3><p>PostgreSQL · MySQL · PL/SQL · Redis · modélisation · BPMN 2.0 · Agile/Scrum</p></div>
+    <div><h3 data-en="Automation &amp; DevOps">Automatisation &amp; DevOps</h3><p>n8n · Docker / Compose · Celery · Git / GitHub Actions · tests (pytest, PHPUnit) <em data-en="· Azure in progress">· Azure en cours</em></p></div>
+    <div><h3 data-en="Business &amp; compliance">Métier &amp; conformité</h3><p data-en="EU AI Act · Swiss data protection · accounting &amp; purchasing processes · UX/UI (certified 1-day course)">EU AI Act · protection des données (LPD) · processus comptables et achats · UX/UI (formation certifiée)</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="path"><div class="wrap reveal">
+  <h2 data-en="Experience">Parcours</h2>
+  <div class="tl">
+    <div>
+      <h3 data-en="Experience">Expérience</h3>
+      <div class="item"><time data-en="Aug 2026 – today">août 2026 – auj.</time><div><b>Full-Stack &amp; AI Engineer · GBNews</b><span data-en="Geneva · full-stack web apps with Laravel and Angular, AI agents and n8n workflows with REST APIs">Genève · applications web full-stack Laravel et Angular, agents IA et workflows n8n avec API REST</span></div></div>
+      <div class="item"><time data-en="2025 – today">2025 – auj.</time><div><b data-en="AI content creator · MowokaWeb (personal project)">Créatrice de contenu IA · MowokaWeb (projet personnel)</b><span data-en="AI-generated videos with 3,000+ TikTok followers, n8n automations, JavaScript, webhooks">Vidéos générées par IA, plus de 3 000 abonnés sur TikTok, automatisations n8n, JavaScript, webhooks</span></div></div>
+      <div class="item"><time>2021 – 2022</time><div><b data-en="IT teacher · Hospice général">Enseignante en informatique · Hospice général</b><span>Genève</span></div></div>
+      <div class="item"><time>2007 – 2015</time><div><b data-en="Administrative assistant · Directorate of Agriculture">Assistante administrative · Direction de l'agriculture</b><span data-en="Aleppo, Syria · purchasing, budget and invoices; executive office administration">Alep, Syrie · suivi des achats, du budget et des factures ; secrétariat de direction</span></div></div>
+      <div class="item"><time>2008 – 2012</time><div><b data-en="IT &amp; office software teacher · Alhakim and Almaharat institutes">Enseignante en informatique et bureautique · Instituts Alhakim et Almaharat</b><span data-en="Aleppo, Syria">Alep, Syrie</span></div></div>
+      <h3 style="margin-top:36px" data-en="Hackathon &amp; volunteering">Hackathon &amp; engagement</h3>
+      <div class="item"><time data-en="Sep 2026">sept. 2026</time><div><b>HPE x NVIDIA Agentic AI Hackathon</b><span data-en="Swiss {AI} Weeks, Geneva · Swiss Court Assistant: multilingual legal assistant (FR, DE, IT) with verifiable citations on locally hosted NVIDIA models">Swiss {AI} Weeks, Genève · Swiss Court Assistant : assistant juridique multilingue (FR, DE, IT) avec citations vérifiables, sur des modèles NVIDIA hébergés en local</span></div></div>
+      <div class="item"><time>2016 – 2019</time><div><b data-en="Volunteer · Caritas Geneva">Bénévole · Caritas Genève</b><span data-en="Social clothing store">Vestiaire social</span></div></div>
+    </div>
+    <div>
+      <h3 data-en="Education">Formation</h3>
+      <div class="item"><time>2020 – 2024</time><div><b data-en="BSc Business Information Technology · HEG Geneva">Bachelor en Informatique de gestion · HEG Genève</b><span data-en="Software development, databases, BPMN, accounting">Développement, bases de données, BPMN, comptabilité</span></div></div>
+      <div class="item"><time>2003 – 2007</time><div><b data-en="BSc Economics · University of Aleppo">Bachelor en Économie · Université d'Alep</b></div></div>
+      <div class="item"><time>2000 – 2002</time><div><b data-en="Degree in Administration and Secretarial Studies · University of Aleppo">Licence en Administration et Secrétariat · Université d'Alep</b></div></div>
+      <h3 style="margin-top:36px" data-en="Continuing education">Formation continue</h3>
+      <div class="item"><time>2024 – 2025</time><div><b data-en="Data analysis &amp; AI with Python">Analyse de données et IA avec Python</b><span data-en="Technology Training Center, Cairo">Technology Training Center, Le Caire</span></div></div>
+      <div class="item"><time>2018 – 2019</time><div><b data-en="PHP web developer · Laravel, Angular, MySQL">Développeuse Web PHP · Laravel, Angular, MySQL</b><span>Réalise, Genève</span></div></div>
+      <div class="item"><time>2008 – 2012</time><div><b data-en="Programming &amp; ICDL">Programmation et ICDL</b><span data-en="Horizon Institute, Aleppo">Institut Horizon, Alep</span></div></div>
+      <div class="item"><time data-en="1 day">1 jour</time><div><b data-en="UX/UI design · certificate">Design UX/UI · certificat</b></div></div>
+      <div class="item"><time data-en="ongoing">en cours</time><div><b data-en="Microsoft Azure (AI Foundry) · Coursera courses · technical English">Microsoft Azure (AI Foundry) · cours Coursera · anglais technique</b></div></div>
+      <div class="langs"><span data-en="Arabic · native">Arabe · langue maternelle</span><span data-en="French · B2/C1">Français · B2/C1</span><span data-en="English · B1 (technical)">Anglais · B1 (technique)</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap reveal">
+  <div>
+    <h2 data-en="Have a process to automate?">Un processus à automatiser&nbsp;?</h2>
+    <p data-en="I'm looking for a full-stack or AI developer role in the Geneva area. Happy to show a live demo of my projects.">Je recherche un poste de développeuse full-stack ou IA dans la région genevoise. Je vous montre volontiers une démo de mes projets.</p>
+  </div>
+  <div class="clist">
+    <button id="copy" type="button"><span>Email</span><small id="mail">rana.jarwa.ai@gmail.com</small></button>
+    <a href="https://github.com/Rana-Jarwa"><span>GitHub</span><small>github.com/Rana-Jarwa</small></a>
+    <a href="https://www.linkedin.com/in/rana-jarwa"><span>LinkedIn</span><small>linkedin.com/in/rana-jarwa</small></a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Rana Jarwa · Genève</span><span data-en="Hand-built in HTML/CSS · no tracking">Construit à la main en HTML/CSS · sans traceur</span></div></footer>
+
+<script>
+{
+const P=[
+ {t:'AI Compliance Hub',k:['SaaS · EU AI Act','SaaS · EU AI Act'],s:['wip','En cours','In progress'],
+  fr:"Plateforme qui aide les entreprises suisses et européennes à classer le risque de leurs systèmes d'IA et à documenter la supervision humaine. Scanner gratuit, rapports PDF, couche LLM interchangeable.",
+  en:"Platform helping Swiss and EU companies classify the risk of their AI systems and document human oversight. Free scanner, PDF reports, swappable LLM layer.",
+  c:['Django + DRF','Vue 3 + TS','PostgreSQL','Redis','Ollama'],l:null},
+ {t:'AI News Daily Curator',k:['Automatisation n8n','n8n automation'],s:['ok','Opérationnel','Running'],
+  fr:"Veille IA quotidienne : flux RSS, normalisation, filtre par mots-clés, dédoublonnage sur 90 jours, puis validation humaine sur Telegram avant génération du script vidéo par IA.",
+  en:"Daily AI news watch: RSS feeds, normalisation, keyword filter, 90-day de-duplication, then human approval on Telegram before an AI writes the video script.",
+  c:['n8n','Docker','Data Tables','Telegram API','LLM'],l:null},
+ {t:'SDL Business Development',k:['Site vitrine + app métier','Website + business app'],s:['ok','En ligne','Live'],
+  fr:"Site d'une société de mise en relation entre porteurs de projets et investisseurs, avec bureaux au Moyen-Orient. Plus « Wassit », une app interne de prospection B2B où chaque message est validé avant envoi.",
+  en:"Website for a firm connecting project owners with investors, with Middle East offices. Plus “Wassit”, an internal B2B prospecting app where every message is approved before sending.",
+  c:['WordPress','PHP','MySQL','Hostinger'],l:['https://sdl.business','sdl.business']},
+ {t:"L'Alliance des Saveurs",k:['Site + présence digitale','Website + digital presence'],s:['ok','En ligne','Live'],
+  fr:"Refonte UX du site d'un restaurant syrien à Genève, lancement des réseaux sociaux et chaîne de production de contenu (visuels, vidéos, publications en français).",
+  en:"UX redesign of a Syrian restaurant's website in Geneva, social media launch and a content pipeline (visuals, videos, posts in French).",
+  c:['CMS Infomaniak','UX/UI','Meta Business','IA générative'],l:['https://alliancedessaveurs.ch','alliancedessaveurs.ch']},
+ {t:'AI Trip Planner',k:['Django + IA locale','Django + local AI'],s:['ok','Open source','Open source'],
+  fr:"Application qui génère un programme de voyage jour par jour selon la destination, le profil des voyageurs et leurs envies — par règles, ou par une IA locale (Ollama) quand elle est disponible.",
+  en:"App that generates a day-by-day travel plan from destination, travellers and preferences — rule-based, or with a local AI (Ollama) when available.",
+  c:['Python','Django','Ollama','SQLite'],l:['https://github.com/Rana-Jarwa/django-trip-planner-ai','GitHub']},
+ {t:'Promenons-nous',k:['Application web PHP','PHP web app'],s:['ok','Open source','Open source'],
+  fr:"Gestion de promenades et randonnées : tableau de bord, création, détail avec photo et suppression. Architecture orientée objet et tests unitaires de la couche données.",
+  en:"Walks and hikes manager: dashboard, create, detail with photo and delete. Object-oriented architecture and unit tests on the data layer.",
+  c:['PHP (PDO, POO)','MySQL','Bootstrap','PHPUnit'],l:['https://github.com/Rana-Jarwa/-projetPromenade','GitHub']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+let lang='fr';
+const render=()=>{const en=lang==='en';
+ document.getElementById('cards').innerHTML=P.map(p=>`<article class="card"><div class="k"><span>${esc(p.k[en?1:0])}</span><span class="status ${p.s[0]==='wip'?'wip':''}">${esc(p.s[en?2:1])}</span></div><h3>${esc(p.t)}</h3><p>${esc(en?p.en:p.fr)}</p><div class="chips">${p.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div><div class="plinks">${p.l?`<a href="${esc(p.l[0])}">${esc(p.l[1])} →</a>`:`<span class="muted">${en?'Code on request':'Code sur demande'}</span>`}</div></article>`).join('');};
+document.querySelectorAll('[data-en],[data-en-html]').forEach(el=>{el.dataset.fr=el.innerHTML});
+const setLang=l=>{lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-fr]').forEach(el=>{el.innerHTML=l==='en'?(el.dataset.enHtml||esc(el.dataset.en).replace(/&amp;amp;/g,'&amp;')):el.dataset.fr});
+ document.getElementById('lang').textContent=l==='en'?'FR':'EN';render();
+ try{localStorage.setItem('lang',l)}catch(e){}};
+document.getElementById('lang').addEventListener('click',()=>setLang(lang==='fr'?'en':'fr'));
+let saved='fr';try{saved=localStorage.getItem('lang')||'fr'}catch(e){}
+setLang(saved);
+const g=document.getElementById('gal'),n=g.children.length,cnt=document.getElementById('gcount');
+const idx=()=>Math.round(g.scrollLeft/g.clientWidth);
+const go=d=>{const i=Math.max(0,Math.min(n-1,idx()+d));g.scrollTo({left:i*g.clientWidth,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+g.addEventListener('scroll',()=>{cnt.textContent=(idx()+1)+' / '+n},{passive:true});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;const r=g.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}});
+document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('mail');const t='rana.jarwa.ai@gmail.com';try{await navigator.clipboard.writeText(t);m.textContent=lang==='en'?'Copied ✓':'Copié ✓';setTimeout(()=>m.textContent=t,1800)}catch(e){location.href='mailto:'+t}});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
