@@ -6,7 +6,7 @@
 <title>Rana Jarwa · Portfolio</title>
 <meta name="description" content="Rana Jarwa — Développeuse Full-Stack & AI Engineer à Genève. Agents IA, Python/Django, automatisation n8n, souveraineté des données.">
 <meta property="og:title" content="Rana Jarwa · Full-Stack & AI Engineer">
-<meta property="og:description" content="Agents IA, Python/Django, automatisation et souveraineté des données — Genève.">
+<meta property="og:description" content="Agents IA, Python/Django, automatisation et souveraineté des données — Genève. Projet phare : AI Compliance Hub (EU AI Act).">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -46,6 +46,11 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .hero .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:24px}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);font-weight:500}
 .tag b{width:9px;height:9px;border-radius:50%;background:#2563eb;box-shadow:0 0 0 4px color-mix(in srgb,#2563eb 25%,transparent)}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:light-dark(#1d4ed8,#9cc0ff)}
+.num{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:light-dark(#1d4ed8,#9cc0ff);margin-bottom:12px;font-family:Inter}
+.feats{margin:4px 0 18px;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:4px}
+.feats b{color:var(--ink);font-weight:600}
+.stackline{font-size:14px;color:var(--mute);margin-top:6px}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em}
 .lead strong{color:var(--ink);font-weight:600}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -144,7 +149,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <header class="hero" id="top">
   <div class="txt">
-    <span class="tag"><b></b><span data-en="Geneva · available now">Genève · disponible immédiatement</span></span>
+    <span class="eyebrow" data-en="Software engineering × Business processes × Applied AI">Ingénierie logicielle × Processus métier × IA appliquée</span>
+    <span class="tag"><b></b><span data-en="Geneva · open to opportunities">Genève · ouverte aux opportunités</span></span>
     <h1>Rana Jarwa</h1>
     <p class="lead" data-en-html="<strong>Full-Stack Developer &amp; AI Engineer.</strong> I design AI agents and build Python/Django applications that turn manual business processes into reliable, auditable systems — with the data staying under control."><strong>Développeuse Full-Stack &amp; AI Engineer.</strong> Je conçois des agents IA et développe des applications Python/Django qui transforment des processus métier manuels en systèmes fiables et traçables — en gardant la maîtrise des données.</p>
     <div class="cta">
@@ -159,16 +165,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
   <div class="field">
     <figure class="shot" style="margin:0">
-      <div class="bar"><span></span><span></span><span></span><em>Mizan · tableau de bord</em></div>
-      <img src="img/mizan-dashboard.webp" alt="Tableau de bord de Mizan : commandes, achats à valider, alertes et prévision de chiffre d'affaires" width="1200" height="900">
+      <div class="bar"><span></span><span></span><span></span><em>AI Compliance Hub · tableau de bord</em></div>
+      <img src="img/ch-dashboard.webp" alt="Tableau de bord d'AI Compliance Hub : systèmes IA, score de conformité, constats ouverts et actions prioritaires" width="1600" height="900">
     </figure>
-    <div class="phone"><img src="img/mizan-mobile.webp" alt="Mizan sur mobile" width="390" height="844"></div>
-    <span class="cap" data-en="Mizan — my multi-agent platform for production kitchens">Mizan — ma plateforme multi-agents pour cuisines de production</span>
+    <span class="cap" data-en="AI Compliance Hub — my EU AI Act compliance platform (demo data)">AI Compliance Hub — ma plateforme de conformité EU AI Act (données de démo)</span>
   </div>
 </header>
 
 <section class="band" id="about"><div class="wrap about reveal">
-  <h2 data-en="Code that serves the business">Du code au service du métier</h2>
+  <div><span class="num" data-en="01 / About">01 / À propos</span><h2 data-en="Code that serves the business">Du code au service du métier</h2></div>
   <div>
     <div class="body">
       <p data-en-html="Before writing code, I spent years in <strong>management assistance, accounting and teaching</strong>. That background shapes how I build: I start from the real process — orders, purchases, invoices, compliance — and design software people can actually trust.">Avant d'écrire du code, j'ai passé plusieurs années comme <strong>assistante de direction, en comptabilité et dans l'enseignement</strong>. Ce parcours guide ma façon de construire : je pars du processus réel — commandes, achats, factures, conformité — pour concevoir des logiciels auxquels on peut vraiment faire confiance.</p>
@@ -184,30 +189,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band" id="projects" style="padding-top:0"><div class="wrap">
   <div class="head reveal">
-    <h2 data-en="Selected projects">Projets choisis</h2>
+    <div><span class="num" data-en="02 / Selected projects">02 / Projets sélectionnés</span><h2 data-en="Selected projects">Projets choisis</h2></div>
     <p data-en="Each project starts from a concrete problem. Here is what it solves, how, and with what.">Chaque projet part d'un problème concret. Voici ce qu'il résout, comment, et avec quoi.</p>
   </div>
 
   <article class="feature reveal">
     <div>
       <div class="gallery" id="gal">
-        <img src="img/mizan-dashboard.webp" alt="Mizan : tableau de bord" loading="lazy">
-        <img src="img/mizan-production.webp" alt="Mizan : plan de production et prévisions" loading="lazy">
-        <img src="img/mizan-agents.webp" alt="Mizan : journal des agents IA" loading="lazy">
+        <img src="img/ch-dashboard.webp" alt="AI Compliance Hub : tableau de bord de conformité" loading="lazy">
+        <img src="img/ch-evaluation.webp" alt="AI Compliance Hub : questionnaire d'évaluation du risque avec assistant IA" loading="lazy">
+        <img src="img/ch-resultat.webp" alt="AI Compliance Hub : résultat de l'évaluation, règles déclenchées et revue humaine" loading="lazy">
       </div>
       <div class="gnav"><button id="prev" aria-label="Image précédente">←</button><button id="next" aria-label="Image suivante">→</button><small id="gcount">1 / 3</small></div>
     </div>
     <div>
-      <div class="kicker" data-en="Featured project · AI multi-agent platform">Projet phare · plateforme multi-agents IA</div>
-      <h3 style="font-size:30px">Mizan</h3>
+      <div class="kicker"><span data-en="Featured project · Business software · Applied AI">Projet phare · Logiciel métier · IA appliquée</span> &nbsp;<span class="status wip" data-en="In active development">En développement actif</span></div>
+      <h3 style="font-size:30px">AI Compliance Hub</h3>
+      <p class="stackline" style="font-size:17px;color:var(--ink);margin:6px 0 4px" data-en="Know where you stand on the EU AI Act, what to do, and prove it.">Savoir où l'on se situe face à l'EU AI Act, quoi faire, et pouvoir le prouver.</p>
       <div class="case">
-        <div><b data-en="Problem">Problème</b><span data-en="A production kitchen must decide how much to cook and what to buy before all orders arrive — usually on a spreadsheet and gut feeling.">Une cuisine de production doit décider combien produire et quoi acheter avant d'avoir toutes les commandes — le plus souvent sur un tableur et à l'intuition.</span></div>
-        <div><b data-en="Solution">Solution</b><span data-en="B2B orders, 14-day demand forecast (gradient boosting with P10/P90 range), production plan, FEFO stock, purchase proposals, lot traceability and allergens.">Commandes B2B, prévision de la demande à 14 jours (gradient boosting, fourchette P10/P90), plan de production, stock FEFO, propositions d'achat, traçabilité des lots et allergènes.</span></div>
-        <div><b data-en="AI agents">Agents IA</b><span data-en="Forecaster → Buyer → Controller → Analyst → Writer. A numeric guard rejects any report whose figures don't match the calculations; every purchase needs human approval.">Prévisionniste → Acheteur → Contrôleur → Analyste → Rédacteur. Un garde-fou rejette tout rapport dont les chiffres ne correspondent pas aux calculs ; chaque achat est validé par un humain.</span></div>
-        <div><b data-en="Privacy">Données</b><span data-en="Runs fully local with Ollama; client names pseudonymised before any external call.">Fonctionne entièrement en local avec Ollama ; noms des clients pseudonymisés avant tout appel externe.</span></div>
+        <div><b data-en="Problem">Problème</b><span data-en="Many SMEs use AI (recruiting, chatbots, credit scoring) without knowing whether the EU AI Act applies to them. Fines reach 7% of global turnover, and a specialised lawyer is expensive.">Beaucoup de PME utilisent l'IA (recrutement, chatbot, scoring de crédit) sans savoir si l'EU AI Act les concerne. Les amendes peuvent atteindre 7 % du chiffre d'affaires mondial, et un avocat spécialisé coûte cher.</span></div>
+        <div><b data-en="Solution">Solution</b><span data-en="List your AI tools, assess each one with a simple questionnaire, get the risk level and the actions to take, then a PDF report for management or an auditor.">Lister ses outils d'IA, évaluer chacun avec un questionnaire simple, obtenir le niveau de risque et les actions à mener, puis un rapport PDF pour la direction ou un contrôleur.</span></div>
+        <div><b data-en="Role">Rôle</b><span data-en="Design and full-stack development · personal project">Conception et développement full-stack · projet personnel</span></div>
+        <div><b data-en="Period">Période</b><span>2026</span></div>
       </div>
-      <div class="chips"><span>Python 3.13</span><span>Django 5.2 + DRF</span><span>Vue 3 + Tailwind</span><span>PostgreSQL</span><span>Celery + Redis</span><span>scikit-learn</span><span>Ollama · Claude · Gemini</span><span>Docker</span><span>CI GitHub Actions</span></div>
-      <div class="plinks"><a href="#contact" data-en="Live demo on request →">Démo sur demande →</a><span class="muted" data-en="Demo data entirely fictional">Données de démo entièrement fictives</span></div>
+      <ul class="feats">
+        <li data-en-html="<b>Deterministic risk engine</b>: the level is computed by fixed rules, not by the AI"><b>Moteur de risque déterministe</b> : le niveau est calculé par des règles fixes, pas par l'IA</li>
+        <li data-en-html="<b>Local AI assistant (RAG)</b>: searches the official text of the regulation and cites the article"><b>Assistant IA local (RAG)</b> : cherche dans le texte officiel du règlement et cite l'article</li>
+        <li data-en-html="<b>Human review</b>: every result stays informative until a human validates it"><b>Revue humaine</b> : chaque résultat reste informatif tant qu'un humain ne l'a pas validé</li>
+        <li data-en-html="<b>Governance</b>: action tracking, PDF reports, roles and secure multi-company access"><b>Gouvernance</b> : suivi des actions, rapports PDF, rôles et accès multi-entreprises sécurisés</li>
+        <li data-en-html="<b>n8n automation</b>: high-risk alerts and a weekly legal watch reviewed before sending"><b>Automatisation n8n</b> : alertes de risque élevé et veille légale hebdomadaire relue avant envoi</li>
+        <li data-en-html="<b>Quality</b>: 148 automated tests; every fix from a code review got its own test"><b>Qualité</b> : 148 tests automatisés ; chaque correction issue d'une revue de code a reçu son test</li>
+      </ul>
+      <div class="chips"><span>Python</span><span>Django + DRF</span><span>Vue 3 + Vite + Pinia</span><span>PostgreSQL</span><span>Celery + Redis</span><span>Ollama (IA locale)</span><span>n8n</span><span>Docker</span><span>CI GitHub Actions</span></div>
+      <div class="plinks"><a href="#contact" data-en="Live demo on request →">Démo sur demande →</a><span class="muted" data-en="Demo data entirely fictional · not legal advice">Données de démo fictives · ne constitue pas un avis juridique</span></div>
     </div>
   </article>
 
@@ -215,7 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="band skills" id="skills"><div class="wrap reveal">
-  <h2 data-en="Skills">Compétences</h2>
+  <span class="num" data-en="03 / Expertise">03 / Expertise</span><h2 data-en="Skills">Compétences</h2>
   <div class="sk">
     <div><h3 data-en="AI &amp; agents">IA &amp; agents</h3><p>Agents IA multi-étapes · LLM (Ollama, Claude, Gemini) · prompts structurés JSON · garde-fous · scikit-learn <em data-en="· learning LangChain">· LangChain en cours</em></p></div>
     <div><h3 data-en="Back-end">Back-end</h3><p>Python · Django + DRF · PHP / Laravel · Java · API REST · JWT</p></div>
@@ -227,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="band" id="path"><div class="wrap reveal">
-  <h2 data-en="Experience">Parcours</h2>
+  <span class="num" data-en="04 / Path">04 / Parcours</span><h2 data-en="Experience">Parcours</h2>
   <div class="tl">
     <div>
       <h3 data-en="Experience">Expérience</h3>
@@ -258,7 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band contact" id="contact"><div class="wrap reveal">
   <div>
-    <h2 data-en="Have a process to automate?">Un processus à automatiser&nbsp;?</h2>
+    <span class="num" style="color:#9cc0ff" data-en="05 / Contact">05 / Contact</span><h2 data-en="Have a process to automate?">Un processus à automatiser&nbsp;?</h2>
     <p data-en="I'm looking for a full-stack or AI developer role in the Geneva area. Happy to show a live demo of my projects.">Je recherche un poste de développeuse full-stack ou IA dans la région genevoise. Je vous montre volontiers une démo de mes projets.</p>
   </div>
   <div class="clist">
@@ -272,10 +286,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const P=[
- {t:'AI Compliance Hub',k:['SaaS · EU AI Act','SaaS · EU AI Act'],s:['wip','En cours','In progress'],
-  fr:"Plateforme qui aide les entreprises suisses et européennes à classer le risque de leurs systèmes d'IA et à documenter la supervision humaine. Scanner gratuit, rapports PDF, couche LLM interchangeable.",
-  en:"Platform helping Swiss and EU companies classify the risk of their AI systems and document human oversight. Free scanner, PDF reports, swappable LLM layer.",
-  c:['Django + DRF','Vue 3 + TS','PostgreSQL','Redis','Ollama'],l:null},
+ {t:'Mizan',k:['Plateforme multi-agents IA','AI multi-agent platform'],s:['wip','En cours','In progress'],
+  fr:"Plateforme pour cuisines de production : commandes B2B, prévision de la demande à 14 jours, plan de production, stock FEFO et propositions d'achat. Cinq agents IA, un garde-fou numérique, et chaque achat validé par un humain.",
+  en:"Platform for production kitchens: B2B orders, 14-day demand forecast, production plan, FEFO stock and purchase proposals. Five AI agents, a numeric guard, and every purchase approved by a human.",
+  c:['Django + DRF','Vue 3','PostgreSQL','scikit-learn','Ollama'],l:null},
  {t:'AI News Daily Curator',k:['Automatisation n8n','n8n automation'],s:['ok','Opérationnel','Running'],
   fr:"Veille IA quotidienne : flux RSS, normalisation, filtre par mots-clés, dédoublonnage sur 90 jours, puis validation humaine sur Telegram avant génération du script vidéo par IA.",
   en:"Daily AI news watch: RSS feeds, normalisation, keyword filter, 90-day de-duplication, then human approval on Telegram before an AI writes the video script.",
